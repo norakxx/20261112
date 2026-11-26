@@ -1,4 +1,4 @@
-from clases import Client, BankAccount
+from bankaccount import Client, BankAccount
 
 # Menu
 # crear un cliente
@@ -21,7 +21,7 @@ while activo:
 
     if opcion == "X":
         activo = False
-        print("Chao pescao")
+        print("Chau")
 
     elif opcion == "1":
         nombre = input("Ingrese el nombre del cliente: ")
@@ -34,21 +34,33 @@ while activo:
                 pinvalido = True
                 pin = pin1
             else:
-                print("Los PINs no coinciden. Intente de nuevo.")
+                print("Los PINS no coinciden. Intente de nuevo.")
         cliente = Client(nombre, apellido, pin)
         print(f"Cliente creado: {cliente}")
 
     elif opcion == "2":
         numero_cuenta = 0
+        eleccion = input(f"elige un cliente válido: ")
+        eleccion = eleccion.accounts
+        cuenta = BankAccount(numero_cuenta, eleccion)
+        numero_cuenta += 1
+        cuentas.append(cuenta)
+
         #elegir un cliente
         #crear una cuenta bancaria para ese cliente
     
+
+    elif opcion == "3":
+        ingresado = float(input("Cantidad de ingreso: "))
+        dinero = cuenta.deposit(dinero)
+
     elif opcion == "4":
+        retirado = float(input("Cantidad retirada: "))
+        dinero = cuenta.deposit(retirado)
         #elegir una cuenta bancaria
         #buscar el cliente en la lista de clientes
         #elegir una cuenta bancaria del cliente
         #sacar dinero de la cuenta
-        pass
     elif opcion == "5":
         cuenta_origen = input("Ingrese el número de cuenta de origen: ")
         cuenta_destino = input("Ingrese el número de cuenta de destino: ")

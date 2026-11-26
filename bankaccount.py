@@ -5,7 +5,7 @@ y un metodo de balance de la cuenta, __str__
 """
 
 class Client:
-    def __init__(self, name, surname, pin):
+    def __init__(self, name, surname, pin=1234):
         self.name = name
         self.surname = surname
         self.accounts = []
@@ -66,19 +66,3 @@ class BankAccount:
     def get_bank_name(self):
         return self.bank_name
         
-cliente1= Client("Uriel", "Gonzalez")
-
-cuenta1= BankAccount("121212", cliente1)
-cuenta2= BankAccount("161616", cliente1, "USD")
-
-print(cuenta1.account_number, f"Tiene: {cuenta1.get_balance()}")
-print(cuenta2.account_number, f"Tiene: {cuenta2.get_balance()}")
-
-cuenta1.deposit(100)
-print(cuenta1.withdraw(50))
-print(cuenta2.withdraw(200))
-
-print(cuenta1.account_number, f"Tiene: {cuenta1.get_balance()} y pertenece a {cuenta1.client}")
-print(cuenta2.account_number, f"Tiene: {cuenta2.get_balance()} y pertenece a {cuenta2.client}")
-
-print("Lista de cuentas del cliente: ", cliente1.get_accounts())
